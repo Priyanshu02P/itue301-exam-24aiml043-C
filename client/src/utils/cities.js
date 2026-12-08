@@ -7,3 +7,9 @@ export const CITIES = [
   'Nashik', 'Navi Mumbai', 'Patna', 'Pune', 'Raipur', 'Rajkot', 'Ranchi', 'Srinagar', 'Surat',
   'Thane', 'Thiruvananthapuram', 'Vadodara', 'Varanasi', 'Vijayawada', 'Visakhapatnam',
 ];
+
+// BR-06: matching is case-insensitive; the canonical spelling is what gets sent.
+export function findCity(input) {
+  const needle = String(input ?? '').trim().toLowerCase()
+  return needle ? CITIES.find((city) => city.toLowerCase() === needle) : undefined
+}

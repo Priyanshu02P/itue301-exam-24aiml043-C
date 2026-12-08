@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: #f3f5f8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-foreground: #0f1b2d;
+  --color-muted: #566275;
+  --color-border: #dce2ea;
+  --color-border-strong: #c3ccd8;
+
+  --color-primary: #13315c;
+  --color-primary-hover: #0c2343;
+  --color-primary-foreground: #ffffff;
+  --color-primary-soft: #e7edf6;
+
+  --color-success: #15803d;
+  --color-success-soft: #e7f5ec;
+  --color-warning: #a35207;
+  --color-warning-soft: #fdf2e1;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-info: #1d4ed8;
+  --color-info-soft: #e8eefd;
+
+  --color-status-booked: #1d4ed8;
+  --color-status-booked-soft: #e8eefd;
+  --color-status-transit: #c2410c;
+  --color-status-transit-soft: #fdeee4;
+  --color-status-out: #7e22ce;
+  --color-status-out-soft: #f3e8fd;
+  --color-status-delivered: #15803d;
+  --color-status-delivered-soft: #e7f5ec;
+  --color-status-cancelled: #4b5563;
+  --color-status-cancelled-soft: #eef0f3;
+
+  --radius-card: 0.75rem;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground leading-relaxed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  dialog::backdrop {
+    background: rgb(15 27 45 / 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

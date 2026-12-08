@@ -1,10 +1,18 @@
-import { Navigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import { getHomePath, useAuth } from '../context/AuthContext.jsx'
 
-// No token → "/". Wrong role (when `role` is given) → "/my-parcels".
-export default function ProtectedRoute({ role, children }) {
-  const { token, role: userRole } = useAuth();
-  if (!token) return <Navigate to="/" replace />;
-  if (role && userRole !== role) return <Navigate to="/my-parcels" replace />;
-  return children;
+// `roles` limits the route to those roles; anyone else is sent to their own home screen.
+export default function ProtectedRoute({ roles, children }) {
+  const { token, role } = useAuth()
+  const location = useLocation()
+
+  if (!token) {
+    return <Navigate to="/" replace state={{ from: location.pathname }} />
+  }
+
+  if (roles && !roles.includes(role)) {
+    return <Navigate to={getHomePath(role)} replace />
+  }
+
+  return children ?? <Outlet />
 }

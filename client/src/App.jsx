@@ -1,35 +1,43 @@
-import { lazy, Suspense } from 'react';
-import { Route, Routes } from 'react-router-dom';
-import NavBar from './components/NavBar';
-import ProtectedRoute from './components/ProtectedRoute';
-import LoginPage from './pages/LoginPage';
-import BookParcelPage from './pages/BookParcelPage';
-import MyParcelsPage from './pages/MyParcelsPage';
+import { Suspense, lazy } from 'react'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import AppLayout from './layouts/AppLayout.jsx'
+import ProtectedRoute from './components/ProtectedRoute.jsx'
+import LoadingState from './components/LoadingState.jsx'
+import LoginPage from './pages/LoginPage.jsx'
+import BookParcelPage from './pages/BookParcelPage.jsx'
+import MyParcelsPage from './pages/MyParcelsPage.jsx'
 
-const AgentPanel = lazy(() => import('./pages/AgentPanel'));
+// Agents and admins are a small share of users, so their workspace is split into its own chunk.
+const AgentPanel = lazy(() => import('./pages/AgentPanel.jsx'))
 
 export default function App() {
   return (
-    <>
-      <NavBar />
-      <main>
-        <Routes>
-          <Route path="/" element={<LoginPage />} />
-          <Route path="/book" element={<ProtectedRoute><BookParcelPage /></ProtectedRoute>} />
-          <Route path="/my-parcels" element={<ProtectedRoute><MyParcelsPage /></ProtectedRoute>} />
+    <Routes>
+      <Route path="/" element={<LoginPage />} />
+      <Route
+        element={
+          <ProtectedRoute>
+            <AppLayout />
+          </ProtectedRoute>
+        }
+      >
+        {/* Only customers may book or list parcels (server returns 403 for other roles). */}
+        <Route element={<ProtectedRoute roles={['customer']} />}>
+          <Route path="/book" element={<BookParcelPage />} />
+          <Route path="/my-parcels" element={<MyParcelsPage />} />
+        </Route>
+        <Route element={<ProtectedRoute roles={['agent', 'admin']} />}>
           <Route
             path="/agent"
             element={
-              <ProtectedRoute role="agent">
-                <Suspense fallback={<p className="panel">Loading agent tools…</p>}>
-                  <AgentPanel />
-                </Suspense>
-              </ProtectedRoute>
+              <Suspense fallback={<LoadingState label="Loading agent tools…" />}>
+                <AgentPanel />
+              </Suspense>
             }
           />
-          <Route path="*" element={<p className="panel">Page not found.</p>} />
-        </Routes>
-      </main>
-    </>
-  );
+        </Route>
+      </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
 }
