@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { CITIES } = require('../constants/cities');
 
 const FLOW = ['booked', 'in-transit', 'out-for-delivery', 'delivered'];
 const STATUSES = [...FLOW, 'cancelled'];
@@ -9,7 +10,12 @@ const parcelSchema = new mongoose.Schema(
     trackingId: { type: String, required: [true, 'trackingId is required'], unique: true },
     customerId: { type: mongoose.Schema.Types.ObjectId, ref: 'Customer', required: true },
     originHubId: { type: mongoose.Schema.Types.ObjectId, ref: 'Hub', required: true },
-    destinationCity: { type: String, required: [true, 'destinationCity is required'], trim: true },
+    destinationCity: {
+      type: String,
+      required: [true, 'destinationCity is required'],
+      trim: true,
+      enum: { values: CITIES, message: 'destinationCity must be one of the supported cities' },
+    },
     weightKg: {
       type: Number,
       required: [true, 'weightKg is required'],

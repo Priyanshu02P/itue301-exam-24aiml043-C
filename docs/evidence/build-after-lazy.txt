@@ -1,5 +1,5 @@
 dist/index.html                       0.39 kB │ gzip:  0.26 kB
 dist/assets/index-fJ6pWnBP.css        1.81 kB │ gzip:  0.76 kB
-dist/assets/AgentPanel-BZ8cDNh0.js    0.26 kB │ gzip:  0.20 kB
-dist/assets/index-B5IQi653.js       172.70 kB │ gzip: 56.80 kB
-✓ built in 137ms
+dist/assets/AgentPanel-wgHuSsv7.js    0.26 kB │ gzip:  0.20 kB
+dist/assets/index-B8xd_SiX.js       173.28 kB │ gzip: 57.12 kB
+✓ built in 164ms

@@ -12,9 +12,12 @@ npm run dev           # API on :5000
 cd ../client && npm install
 npm run dev           # http://localhost:5173   (VITE_API_URL in .env)
 
-cd ../server && npm test   # 35 tests; uses MONGO_URI_TEST or mongodb://127.0.0.1:27017/swiftparcel_test (DB is dropped!)
+cd ../server && npm test   # 36 tests; uses MONGO_URI_TEST or mongodb://127.0.0.1:27017/swiftparcel_test (DB is dropped!)
 ```
 Agent account: the register endpoint ignores `role`; agents are created in the DB (`npm run seed`, or `db.customers.updateOne({email:"x"},{$set:{role:"agent"}})` in mongosh).
+
+## CI
+`.github/workflows/test.yml` runs the server tests (against a `mongo:7` service container) and the client build on every push and pull request.
 
 ## Docker
 `server/.env` and `client/.env` are included (with a generated `JWT_SECRET`), so nothing needs exporting:
@@ -22,6 +25,8 @@ Agent account: the register endpoint ignores `role`; agents are created in the D
 docker compose up --build                      # mongo + API (:5000) + client (:8080)
 docker compose run --rm server npm run seed    # hubs + agent account (note: replaces all hubs)
 ```
+Run the backend tests in Docker: `docker compose run --rm test` (uses a separate `swiftparcel_test` database, your app data is untouched).
+
 Open http://localhost:8080. Compose reads secrets from `server/.env` (`env_file`) and only overrides `MONGO_URI`/`CLIENT_ORIGIN` for the containers. `VITE_API_URL` comes from `client/.env` at build time, so rebuild the client if you change it. **Don't push the `.env` files to a public repo.**
 
 ## API (`/api/v1`)
@@ -45,8 +50,8 @@ It is not Level 3 because responses carry no hypermedia links (HATEOAS) telling 
 ## Task 2 — Lazy loading evidence
 | Build | Main JS bundle (`index-*.js`) | Extra chunk |
 |---|---|---|
-| Before (AgentPanel imported statically) | 171.08 kB (gzip 56.10 kB) | — |
-| After (`React.lazy` + `Suspense`) | 172.70 kB (gzip 56.80 kB) | `AgentPanel-BZ8cDNh0.js` 0.26 kB |
+| Before (AgentPanel imported statically) | 171.65 kB (gzip 56.43 kB) | — |
+| After (`React.lazy` + `Suspense`) | 173.28 kB (gzip 57.12 kB) | `AgentPanel-wgHuSsv7.js` 0.26 kB |
 
 Raw output: `docs/evidence/build-before-lazy.txt`, `docs/evidence/build-after-lazy.txt`.
 **Honest reading:** the main bundle did *not* shrink (+1.6 kB for the dynamic-import helper), because AgentPanel is currently a 0.26 kB placeholder. The separate chunk proves the code-splitting works; the saving appears once the panel grows (tables, forms, libraries) and agents are a minority of visitors.

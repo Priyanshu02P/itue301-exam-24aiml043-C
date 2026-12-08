@@ -1,4 +1,4 @@
 dist/index.html                   0.39 kB │ gzip:  0.26 kB
 dist/assets/index-fJ6pWnBP.css    1.81 kB │ gzip:  0.76 kB
-dist/assets/index-CzG1DmOW.js   171.08 kB │ gzip: 56.10 kB
-✓ built in 110ms
+dist/assets/index-B79KHmp-.js   171.65 kB │ gzip: 56.43 kB
+✓ built in 129ms

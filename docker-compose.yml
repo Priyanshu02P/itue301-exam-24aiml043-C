@@ -15,6 +15,16 @@ services:
     depends_on:
       - mongo
 
+  test:                                # docker compose run --rm test
+    profiles: ["test"]
+    build:
+      context: ./server
+      target: test
+    environment:
+      MONGO_URI_TEST: mongodb://mongo:27017/swiftparcel_test   # separate DB; tests drop it
+    depends_on:
+      - mongo
+
   client:
     build: ./client                    # Vite reads client/.env during the build
     ports:

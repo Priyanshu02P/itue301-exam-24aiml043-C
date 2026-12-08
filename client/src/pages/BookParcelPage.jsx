@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../utils/api';
 import { calcCharge } from '../utils/charge';
+import { CITIES } from '../utils/cities';
 
 export default function BookParcelPage() {
   const { token, logout } = useAuth();
@@ -59,7 +60,12 @@ export default function BookParcelPage() {
             {hubs.map((h) => <option key={h._id} value={h._id}>{h.name} — {h.city}</option>)}
           </select>
         </label>
-        <label>Destination city<input value={destinationCity} onChange={(e) => setDestinationCity(e.target.value)} required /></label>
+        <label>Destination city
+          <select value={destinationCity} onChange={(e) => setDestinationCity(e.target.value)} required>
+            <option value="">Select a city…</option>
+            {CITIES.map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+        </label>
         <label>Weight (kg)
           <input type="number" step="0.1" min="0.1" max="30" value={weightKg} onChange={(e) => setWeightKg(e.target.value)} required />
         </label>

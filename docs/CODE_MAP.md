@@ -17,10 +17,12 @@
 | server/src/events/parcelEvents.js | ParcelEvents extends EventEmitter, shared instance | — | events |
 | server/src/listeners/notificationListener.js | `parcel-booked` → 2 s simulated SMS, errors caught | handleParcelBooked | parcelEvents |
 | server/src/scripts/{seed,evidence}.js | seed hubs/agent; measure cache + error mapping | npm run seed | — |
-| server/test/*.test.js | 35 tests named by EC id | npm test | supertest |
+| server/test/*.test.js | 36 tests named by EC id | npm test | supertest |
 | client/src/App.jsx | routes, lazy AgentPanel + Suspense | — | router |
 | client/src/context/AuthContext.jsx | `{customer,token,role}`, login, logout (localStorage) | useAuth | — |
 | client/src/components/{NavBar,ProtectedRoute,ParcelCard}.jsx | nav, guard (token / role), presentational card | — | — |
 | client/src/pages/{Login,BookParcel,MyParcels,AgentPanel}Page.jsx | pages; fetch via utils/api | — | api, charge |
 | client/src/utils/{api,charge}.js | fetch wrapper (ApiError.status), estimate rule | api, calcCharge | — |
 | server/Dockerfile, client/Dockerfile, client/nginx.conf, docker-compose.yml | container build/run (mongo + api + nginx-served SPA) | docker compose up --build | — |
+| .github/workflows/test.yml | CI: server tests (mongo:7 service) + client build on push/PR | server-tests, client-build | — |
+| server/src/constants/cities.js, client/src/utils/cities.js | supported destination cities (server authoritative, client copy for dropdown) | CITIES | — |

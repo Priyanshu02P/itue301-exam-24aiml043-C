@@ -52,6 +52,15 @@ test('EC-F003-03 bad weight → 400 before any DB call', async () => {
   assert.equal((await book(cust, { destinationCity: '  ' })).status, 400);
 });
 
+test('EC-F003-09 destination must be a supported city; matching is case-insensitive and saved canonical', async () => {
+  const bad = await book(cust, { destinationCity: 'Atlantis' });
+  assert.equal(bad.status, 400);
+  assert.match(bad.body.message, /supported cities/);
+  const ok = await book(cust, { destinationCity: '  nAvI mumbai ' });
+  assert.equal(ok.status, 201);
+  assert.equal(ok.body.data.destinationCity, 'Navi Mumbai');
+});
+
 test('EC-F003-04 bad serviceType → 400', async () => {
   assert.equal((await book(cust, { serviceType: 'overnight' })).status, 400);
 });
@@ -89,9 +98,9 @@ test('EC-F003-06 201 is sent before [NOTIFY] done, and a throwing listener canno
 });
 
 test('EC-F004-05 /my lists only own parcels, newest first, populated', async () => {
-  const a = await book(other, { destinationCity: 'A' });
+  const a = await book(other, { destinationCity: 'Mumbai' });
   await new Promise((r) => setTimeout(r, 5));
-  const b = await book(other, { destinationCity: 'B' });
+  const b = await book(other, { destinationCity: 'Pune' });
   const res = await api().get('/api/v1/parcels/my').set(other.auth);
   assert.equal(res.status, 200);
   assert.ok(res.body.data.every((p) => p.customerId === other.id));
