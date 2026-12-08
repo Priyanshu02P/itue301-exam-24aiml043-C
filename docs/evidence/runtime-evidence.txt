@@ -1,0 +1,28 @@
+◇ injected env (0) from .env
+Seeded 4 hubs, agent@swiftparcel.test and admin@swiftparcel.test (password: agent123)
+| Run | MISS (ms) | HIT (ms) |
+|---|---|---|
+| 1 | 8.9 (MISS) | 2.2 (HIT) |
+| 2 | 7.2 (MISS) | 2.1 (HIT) |
+| 3 | 4.6 (MISS) | 1.4 (HIT) |
+| **Average** | **6.9** | **1.9** |
+
+Error mapping examples:
+- duplicate email  → 409 {"success":false,"message":"email already exists"}
+- ValidationError  → 400 {"success":false,"message":"email is invalid","errors":["email is invalid"]}
+- CastError        → 400 {"success":false,"message":"Invalid _id: not-an-id"}
+
+POST /parcels → 201, charge=135, trackingId=SP17967176874271083, client round-trip 14.1ms
+
+=== server console (POST /parcels vs NOTIFY) ===
+[GET] /api/v1/hubs [200] 13.5ms
+[GET] /api/v1/hubs [200] 0.7ms
+[GET] /api/v1/hubs [200] 9.1ms
+[GET] /api/v1/hubs [200] 0.5ms
+[GET] /api/v1/hubs [200] 5.7ms
+[GET] /api/v1/hubs [200] 0.7ms
+[GET] /api/v1/hubs [200] 3.1ms
+[GET] /api/v1/hubs [200] 0.3ms
+[NOTIFY] start 2026-12-08T08:14:47.435Z trackingId=SP17967176874271083 to=ev1796717687176@x.com city=Delhi
+[POST] /api/v1/parcels [201] 14.2ms
+[NOTIFY] done 2026-12-08T08:14:49.436Z trackingId=SP17967176874271083
