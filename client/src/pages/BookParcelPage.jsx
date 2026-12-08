@@ -32,8 +32,8 @@ function validate(form) {
   const errors = {}
   const weight = Number(form.weightKg)
   if (!form.originHubId) errors.originHubId = 'Choose the hub you will drop the parcel at.'
-  if (!form.destinationCity.trim()) errors.destinationCity = 'Enter the destination city.'
-  else if (!findCity(form.destinationCity)) errors.destinationCity = 'Choose one of the supported cities from the list.'
+  if (!form.destinationCity.trim()) errors.destinationCity = 'Choose the destination city.'
+  else if (!findCity(form.destinationCity)) errors.destinationCity = 'Choose one of the supported cities.'
   if (form.weightKg === '') errors.weightKg = 'Enter the parcel weight.'
   else if (!isValidWeight(weight))
     errors.weightKg = `Weight must be between ${MIN_WEIGHT_KG} kg and ${MAX_WEIGHT_KG} kg.`
@@ -157,29 +157,26 @@ export default function BookParcelPage() {
                   label="Destination city"
                   required
                   error={visibleError('destinationCity')}
-                  hint={`We deliver to ${CITIES.length} cities. Start typing to search.`}
+                  hint={`We deliver to ${CITIES.length} cities.`}
                 >
                   {(fieldProps) => (
-                    <input
+                    <select
                       {...fieldProps}
-                      type="text"
-                      list="supported-cities"
-                      autoComplete="off"
-                      placeholder="e.g. Pune"
-                      maxLength={60}
                       value={form.destinationCity}
                       onChange={(event) => updateField('destinationCity', event.target.value)}
                       onBlur={() => markTouched('destinationCity')}
                       disabled={submitting}
                       className={inputClass}
-                    />
+                    >
+                      <option value="">Select a city</option>
+                      {CITIES.map((city) => (
+                        <option key={city} value={city}>
+                          {city}
+                        </option>
+                      ))}
+                    </select>
                   )}
                 </FormField>
-                <datalist id="supported-cities">
-                  {CITIES.map((city) => (
-                    <option key={city} value={city} />
-                  ))}
-                </datalist>
               </div>
               {!hubsLoading && hubs.length > 0 && operationalHubs.length === 0 && (
                 <p className="flex items-center gap-2 rounded-lg bg-warning-soft p-3 text-sm text-warning">
