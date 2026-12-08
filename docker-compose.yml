@@ -1,0 +1,26 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+
+  server:
+    build: ./server
+    env_file: ./server/.env            # JWT_SECRET etc. live only in this file
+    environment:                       # container-specific overrides (not secret)
+      MONGO_URI: mongodb://mongo:27017/swiftparcel
+      CLIENT_ORIGIN: http://localhost:8080
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongo
+
+  client:
+    build: ./client                    # Vite reads client/.env during the build
+    ports:
+      - "8080:80"
+    depends_on:
+      - server
+
+volumes:
+  mongo-data:

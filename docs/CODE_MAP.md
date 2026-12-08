@@ -23,3 +23,4 @@
 | client/src/components/{NavBar,ProtectedRoute,ParcelCard}.jsx | nav, guard (token / role), presentational card | — | — |
 | client/src/pages/{Login,BookParcel,MyParcels,AgentPanel}Page.jsx | pages; fetch via utils/api | — | api, charge |
 | client/src/utils/{api,charge}.js | fetch wrapper (ApiError.status), estimate rule | api, calcCharge | — |
+| server/Dockerfile, client/Dockerfile, client/nginx.conf, docker-compose.yml | container build/run (mongo + api + nginx-served SPA) | docker compose up --build | — |

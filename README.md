@@ -5,16 +5,24 @@ React (Vite) + Express + MongoDB (Mongoose). JWT + bcrypt, node-cache, custom Ev
 ## Run
 ```bash
 # 1. MongoDB running locally (or Atlas URI in server/.env)
-cd server && cp .env.example .env && npm install
+cd server && npm install   # .env is included; edit if needed
 npm run seed          # 4 hubs (Rajkot is non-operational) + agent@swiftparcel.test / admin@swiftparcel.test, password: agent123
 npm run dev           # API on :5000
 
-cd ../client && cp .env.example .env && npm install
+cd ../client && npm install
 npm run dev           # http://localhost:5173   (VITE_API_URL in .env)
 
 cd ../server && npm test   # 35 tests; uses MONGO_URI_TEST or mongodb://127.0.0.1:27017/swiftparcel_test (DB is dropped!)
 ```
 Agent account: the register endpoint ignores `role`; agents are created in the DB (`npm run seed`, or `db.customers.updateOne({email:"x"},{$set:{role:"agent"}})` in mongosh).
+
+## Docker
+`server/.env` and `client/.env` are included (with a generated `JWT_SECRET`), so nothing needs exporting:
+```bash
+docker compose up --build                      # mongo + API (:5000) + client (:8080)
+docker compose run --rm server npm run seed    # hubs + agent account (note: replaces all hubs)
+```
+Open http://localhost:8080. Compose reads secrets from `server/.env` (`env_file`) and only overrides `MONGO_URI`/`CLIENT_ORIGIN` for the containers. `VITE_API_URL` comes from `client/.env` at build time, so rebuild the client if you change it. **Don't push the `.env` files to a public repo.**
 
 ## API (`/api/v1`)
 | Method | Endpoint | Access | Notes |
