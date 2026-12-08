@@ -11,3 +11,5 @@ BR-05 register always creates role `customer`.
 | POST parcels, GET parcels/my | ✔ | ✗ | ✗ | ✗ |
 | cancel parcel | owner only | ✗ | ✗ | ✗ |
 | PATCH status, PATCH hubs | ✗ | ✔ | hubs only | ✗ |
+
+Admin only (`/api/v1/admin`): view stats, all parcels and users; change another user's role; add hubs.

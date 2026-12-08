@@ -9,7 +9,7 @@ const NAVIGATION_BY_ROLE = {
   customer: CUSTOMER_LINKS,
   agent: [{ to: '/agent', label: 'Agent Workspace', icon: ClipboardList }],
   // Admins may only manage hubs (docs/BUSINESS.md permission table).
-  admin: [{ to: '/agent', label: 'Hub Management', icon: Warehouse }],
+  admin: [{ to: '/admin', label: 'Admin Panel', icon: ClipboardList }, { to: '/agent', label: 'Hub Management', icon: Warehouse }],
 }
 
 export function getNavigation(role) {

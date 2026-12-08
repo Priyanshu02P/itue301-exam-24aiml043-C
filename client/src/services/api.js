@@ -102,3 +102,7 @@ export async function advanceParcelStatus(token, parcelId, status) {
     }),
   )
 }
+
+// Admin endpoints return the full envelope (data plus total/pages).
+export const adminGet = (token, path, signal) => request(`/admin/${path}`, { token, signal })
+export const adminSend = (token, method, path, body) => request(`/admin/${path}`, { method, token, body })

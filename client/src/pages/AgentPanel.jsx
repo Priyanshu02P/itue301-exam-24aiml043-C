@@ -116,10 +116,10 @@ function StatusUpdater() {
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
           <FormField
             id="parcelId"
-            label="Parcel ID"
+            label="Tracking ID or parcel ID"
             required
             error={touched ? idError : undefined}
-            hint="The parcel's system ID from your dispatch sheet. The parcel moves to its next status."
+            hint="For example SP17967176874271083. The parcel moves to its next status."
           >
             {(fieldProps) => (
               <input

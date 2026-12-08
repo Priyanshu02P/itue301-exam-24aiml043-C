@@ -80,7 +80,10 @@ exports.cancelParcel = async (req, res) => {
 };
 
 exports.advanceStatus = async (req, res) => {
-  const parcel = await Parcel.findById(req.params.id).select('status');
+  // agents see tracking IDs (SP…) on slips and screens; the database _id also works
+  const ref = req.params.id.trim();
+  const filter = /^[a-f\d]{24}$/i.test(ref) ? { _id: ref } : { trackingId: ref.toUpperCase() };
+  const parcel = await Parcel.findOne(filter).select('status');
   if (!parcel) throw new AppError(404, 'Parcel not found');
 
   const current = FLOW.indexOf(parcel.status);

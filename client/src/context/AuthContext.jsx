@@ -97,5 +97,6 @@ export function useAuth() {
 
 // Customers book and track parcels; agents and admins work from the lazy-loaded /agent area.
 export function getHomePath(role) {
-  return role === 'agent' || role === 'admin' ? '/agent' : '/my-parcels'
+  if (role === 'admin') return '/admin'
+  return role === 'agent' ? '/agent' : '/my-parcels'
 }

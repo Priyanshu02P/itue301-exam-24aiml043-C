@@ -1,4 +1,8 @@
 # Changelog (newest first)
+## 2026-12-08 — Admin panel; status update by tracking ID [feature][fix]
+What: /admin (stats, parcels, users and roles, add hub); PATCH /parcels/:id/status accepts trackingId or _id.
+Permissions: admin gains read access to all parcels/users, role changes and hub creation (BUSINESS.md table to match).
+
 ## 2026-12-08 — Client redesign from reference UI [feature]
 What: client rebuilt on the supplied reference UI (React 19, Vite, Tailwind 4, React Router 7, lucide-react); gaps against the spec closed:
 - Register mode on the sign-in page (FR-01, BR-05: role never sent; auto sign-in afterwards)
